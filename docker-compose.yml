@@ -1,0 +1,13 @@
+version: "3.8"
+services:
+  honeypot:
+    build: .
+    container_name: api_honeypot
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      - HONEYTOKENS=fake_api_key_1,fake_api_key_2
+    restart: unless-stopped
+    network_mode: bridge
